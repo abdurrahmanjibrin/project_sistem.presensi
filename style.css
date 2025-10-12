@@ -94,6 +94,10 @@ body {
 
 /* Card Styling Umum di Dashboard */
 .welcome-banner {
+    background-image: url(images/Rectangle\ 2.png);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
     background-color: #0d6efd;
     position: relative;
     overflow: hidden;
@@ -118,11 +122,22 @@ body {
 .info-card {
     background-color: #0d6efd;
     color: #ffffff;
+    position: relative;
+    overflow: hidden;
+    border-radius: 1rem;
+    padding: 1.5rem;
 }
 
 .card-icon {
+    color: #0d6efd !important;
+    background-color: rgb(255, 255, 255);
     font-size: 1.75rem;
-    color: rgba(255, 255, 255, 0.5);
+    padding: 10px 14px;
+    border-radius: 12px;
+    position: absolute;
+    top: 0px;
+    right: 0px;
+    z-index: 10;
 }
 
 /* --- Attendance Summary Card Styling --- */
@@ -153,7 +168,7 @@ body {
 /* Menyesuaikan warna judul pertama (TOTAL PERKULIAHAN) */
 .summary-card .flex-fill:first-child .summary-title {
     color: #6c757d;
-}
+} 
 
 @media (min-width: 992px) {
     .stats-group {
@@ -194,6 +209,7 @@ body {
     background-color: #053986; /* Warna biru yang lebih gelap */
     color: #ffffff;
     transition: transform 0.2s ease-in-out;
+    text-decoration: none;
 }
 .schedule-card:hover {
     transform: translateY(-5px); /* Efek mengangkat saat hover */
@@ -412,18 +428,19 @@ body {
 
 /* Kontrol kolom: kolom pertama (TOTAL) lebih sempit, sisanya lebih kecil & rapat */
 .summary-card-dark .row > .col:first-child {
-    flex: 0 0 220px;       /* lebar khusus untuk TOTAL (ubah kalau perlu) */
-    max-width: 220px;
+    flex: 0 0 290px;       /* lebar khusus untuk TOTAL (ubah kalau perlu) */
+    max-width: 280px;
     padding-left: 0.25rem;
     padding-right: 1.5rem;
+    border-right: none;
 }
 
 /* Kolom-kolom status di kanan (HADIR, SAKIT, IZIN, ALPHA) */
 .summary-card-dark .row > .col:not(:first-child) {
-    flex: 0 0 120px;       /* lebar tiap status (ubah sesuai kebutuhan) */
+    flex: 0 420px;       /* lebar tiap status (ubah sesuai kebutuhan) */
     max-width: 120px;
-    padding-left: 1rem;
-    padding-right: 1rem;
+    padding-left: 2rem;
+    padding-right: 10rem;
     text-align: center;
 }
 
@@ -500,5 +517,75 @@ body {
     }
 }
 
+/* === STYLE STATUS KEHADIRAN === */
+.status-group {
+  display: flex;
+  gap: 100px;
+  justify-content: center;
+  align-items: center;
+}
+
+.status-option {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: 0.2s ease-in-out;
+}
+
+/* Sembunyikan radio default */
+.status-option input[type="radio"] {
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2px solid currentColor;
+  position: relative;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+/* Efek ketika dipilih */
+.status-option input[type="radio"]:checked {
+  background-color: currentColor;
+  box-shadow: 0 0 6px currentColor;
+}
+
+ .hadir-label {
+      color: #198754;
+    }
+
+    .izin-label {
+      color: #ffc107;
+    }
+
+    .sakit-label {
+      color: #0d6efd;
+    }
+
+    .alfa-label {
+      color: #dc3545;
+    }
+
+    .izin-row {
+      background-color: #e9ecef !important;
+    }
+
+/* Hover efek ringan */
+.status-option:hover {
+  transform: scale(1.05);
+}
+
+/* === Garis batas antar kolom di tabel presensi === */
+.table th,
+.table td {
+  border: 1px solid rgba(8, 7, 7, 0.15); /* garis tipis semi-transparan */
+  vertical-align: middle;
+}
+
+.table thead th {
+  border-bottom: 2px solid #0d6efd; /* garis bawah header lebih tegas */
+}
 
 /* ===== End of file ===== */
