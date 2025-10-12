@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Beranda Admin - MyPresensi</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="dashboard-body">
+
+    <div class="d-flex">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar d-flex flex-column p-3">
+            <h2 class="h4 text-white fw-bold mb-4">MyPresensi Admin</h2>
+
+            <span class="sidebar-heading">Menu</span>
+            <ul class="nav flex-column mb-auto">
+                <li class="nav-item">
+                    <a href="berandaAdmin.html" class="nav-link active">
+                        <i class="bi bi-house-door-fill me-2"></i> Beranda
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="kelolaMahasiswa.html" class="nav-link">
+                        <i class="bi bi-people-fill me-2"></i> Kelola Mahasiswa
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="kelolaDosen.html" class="nav-link">
+                        <i class="bi bi-person-badge me-2"></i> Kelola Dosen
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="kelolaKelas.html" class="nav-link">
+                        <i class="bi bi-door-open-fill me-2"></i> Kelola Kelas
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="laporanPresensi.html" class="nav-link">
+                        <i class="bi bi-file-earmark-text me-2"></i> Laporan Presensi
+                    </a>
+                </li>
+            </ul>
+
+            <hr class="text-secondary">
+
+            <span class="sidebar-heading">Akun</span>
+            <ul class="nav flex-column">
+                <li class="nav-item">
+                    <a href="#" class="nav-link">
+                        <i class="bi bi-gear me-2"></i> Pengaturan
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="Login.html" class="nav-link">
+                        <i class="bi bi-power me-2"></i> Log Out
+                    </a>
+                </li>
+            </ul>
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content p-4">
+
+            <!-- WELCOME BANNER -->
+            <div class="welcome-banner text-white p-4 rounded-4 mb-4">
+                <div class="row align-items-center">
+                    <div class="col-md-8">
+                        <h4 class="fw-normal">Selamat Datang,</h4>
+                        <h1 class="display-6 fw-bold">Administrator MyPresensi</h1>
+                        <p class="text-white-50">Panel kontrol sistem presensi akademik</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- STATISTIK CARDS -->
+            <div class="row g-4 mb-4">
+                <div class="col-md-3">
+                    <div class="info-card p-4 rounded-4 position-relative" style="background-color: #0d6efd;">
+                        <div>
+                            <p class="mb-2 text-white-50">Total Mahasiswa</p>
+                            <h2 class="fw-bold">1,247</h2>
+                        </div>
+                        <i class="bi bi-people-fill card-icon"></i>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="info-card p-4 rounded-4 position-relative" style="background-color: #198754;">
+                        <div>
+                            <p class="mb-2 text-white-50">Total Dosen</p>
+                            <h2 class="fw-bold">85</h2>
+                        </div>
+                        <i class="bi bi-person-badge card-icon" style="color: #198754 !important"></i>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="info-card p-4 rounded-4 position-relative" style="background-color: #ffc107;">
+                        <div>
+                            <p class="mb-2" style="color: rgba(0,0,0,0.6);">Total Kelas</p>
+                            <h2 class="fw-bold">32</h2>
+                        </div>
+                        <i class="bi bi-door-open-fill card-icon" style="color: #ffc107 !important"></i>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="info-card p-4 rounded-4 position-relative" style="background-color: #dc3545;">
+                        <div>
+                            <p class="mb-2 text-white-50">Mata Kuliah</p>
+                            <h2 class="fw-bold">156</h2>
+                        </div>
+                        <i class="bi bi-book-fill card-icon" style="color: #dc3545 !important"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- RINGKASAN PRESENSI HARI INI -->
+            <div class="summary-card p-4 rounded-4 mb-4">
+                <h5 class="fw-bold mb-3 text-dark">
+                    <i class="bi bi-calendar-check me-2"></i>Ringkasan Presensi Hari Ini
+                </h5>
+                <div class="row text-center">
+                    <div class="col">
+                        <p class="summary-title">TOTAL KELAS HARI INI</p>
+                        <h1 class="summary-number">48</h1>
+                    </div>
+                    <div class="col border-start">
+                        <p class="summary-title text-hadir">KELAS TERLAKSANA</p>
+                        <h1 class="summary-number">42</h1>
+                    </div>
+                    <div class="col border-start">
+                        <p class="summary-title text-sakit">KELAS BERJALAN</p>
+                        <h1 class="summary-number">3</h1>
+                    </div>
+                    <div class="col border-start">
+                        <p class="summary-title text-alpha">BELUM DIMULAI</p>
+                        <h1 class="summary-number">3</h1>
+                    </div>
+                </div>
+            </div>
+
+            <!-- AKTIVITAS TERBARU & QUICK ACTIONS -->
+            <div class="row g-4">
+                <!-- AKTIVITAS TERBARU -->
+                <div class="col-md-7">
+                    <div class="schedule-card p-4 rounded-4">
+                        <h5 class="fw-bold mb-3">
+                            <i class="bi bi-clock-history me-2"></i>Aktivitas Terbaru
+                        </h5>
+                        <div class="activity-list">
+                            <div class="border-start border-3 border-success ps-3 mb-3 pb-2">
+                                <p class="fw-bold mb-1">Mahasiswa Baru Terdaftar</p>
+                                <p class="text-white-50 small mb-0">Achmad Rizki - SI 2024 E • 5 menit yang lalu</p>
+                            </div>
+                            <div class="border-start border-3 border-primary ps-3 mb-3 pb-2">
+                                <p class="fw-bold mb-1">Kelas Baru Dibuat</p>
+                                <p class="text-white-50 small mb-0">Pemrograman Mobile - SI 2024 D • 15 menit yang lalu</p>
+                            </div>
+                            <div class="border-start border-3 border-warning ps-3 mb-3 pb-2">
+                                <p class="fw-bold mb-1">Jadwal Diperbarui</p>
+                                <p class="text-white-50 small mb-0">Basis Data Lanjut - Perubahan ruangan • 1 jam yang lalu</p>
+                            </div>
+                            <div class="border-start border-3 border-info ps-3 mb-3 pb-2">
+                                <p class="fw-bold mb-1">Dosen Mengisi Presensi</p>
+                                <p class="text-white-50 small mb-0">Ibu Sarah - Sistem Informasi Manajemen • 2 jam yang lalu</p>
+                            </div>
+                            <div class="border-start border-3 border-danger ps-3 pb-2">
+                                <p class="fw-bold mb-1">Laporan Presensi Diunduh</p>
+                                <p class="text-white-50 small mb-0">Laporan Bulanan September 2025 • 3 jam yang lalu</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- QUICK ACTIONS -->
+                <div class="col-md-5">
+                    <div class="schedule-card p-4 rounded-4">
+                        <h5 class="fw-bold mb-3">
+                            <i class="bi bi-lightning-charge-fill me-2"></i>Aksi Cepat
+                        </h5>
+                        <div class="d-grid gap-3">
+                            <button class="btn btn-light btn-lg fw-bold text-start">
+                                <i class="bi bi-person-plus-fill me-2"></i>Tambah Mahasiswa Baru
+                            </button>
+                            <button class="btn btn-light btn-lg fw-bold text-start">
+                                <i class="bi bi-person-badge-fill me-2"></i>Tambah Dosen Baru
+                            </button>
+                            <button class="btn btn-light btn-lg fw-bold text-start">
+                                <i class="bi bi-plus-square-fill me-2"></i>Buat Kelas Baru
+                            </button>
+                            <button class="btn btn-light btn-lg fw-bold text-start">
+                                <i class="bi bi-calendar-plus-fill me-2"></i>Atur Jadwal Kuliah
+                            </button>
+                            <button class="btn btn-light btn-lg fw-bold text-start">
+                                <i class="bi bi-download me-2"></i>Unduh Laporan
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TABEL KELAS HARI INI -->
+            <div class="mt-4 p-4 rounded-4" style="background-color: #ffffff;">
+                <h5 class="fw-bold mb-3 text-dark">
+                    <i class="bi bi-calendar-event me-2"></i>Jadwal Kelas Hari Ini
+                </h5>
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Waktu</th>
+                                <th>Mata Kuliah</th>
+                                <th>Dosen</th>
+                                <th>Kelas</th>
+                                <th>Ruangan</th>
+                                <th class="text-center">Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="fw-bold">07.00 - 09.30</td>
+                                <td>Dasar Enterprise Resource Planning</td>
+                                <td>Ghea Sekar Palupi</td>
+                                <td>SI 2024 D</td>
+                                <td>A10.01.16</td>
+                                <td class="text-center">
+                                    <span class="badge bg-success">Selesai</span>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="fw-bold">07.00 - 09.30</td>
+                                <td>Pemrograman Web</td>
+                                <td>Ahmad Fauzi</td>
+                                <td>SI 2024 C</td>
+                                <td>A10.01.12</td>
+                                <td class="text-center">
+                                    <span class="badge bg-success">Selesai</span>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="fw-bold">09.30 - 12.00</td>
+                                <td>Analisis & Perancangan SI</td>
+                                <td>Budi Santoso</td>
+                                <td>SI 2024 A</td>
+                                <td>A10.02.05</td>
+                                <td class="text-center">
+                                    <span class="badge bg-primary">Berlangsung</span>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="fw-bold">13.00 - 15.30</td>
+                                <td>Basis Data Lanjut</td>
+                                <td>Dewi Lestari</td>
+                                <td>SI 2023 B</td>
+                                <td>Lab. Komputer 3</td>
+                                <td class="text-center">
+                                    <span class="badge bg-warning text-dark">Menunggu</span>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="fw-bold">13.00 - 16.20</td>
+                                <td>Keamanan Sistem Informasi</td>
+                                <td>Eko Prasetyo</td>
+                                <td>SI 2023 C</td>
+                                <td>A10.03.08</td>
+                                <td class="text-center">
+                                    <span class="badge bg-warning text-dark">Menunggu</span>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

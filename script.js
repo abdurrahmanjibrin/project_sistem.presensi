@@ -47,6 +47,9 @@ document.querySelectorAll("#izinModal .izin-btn").forEach(function (button) {
       else if (username === 'dosen' && password === '123') {
       window.location.href = 'berandaDosen.html'; // Dosen
     } 
+      else if (username === 'admin' && password === '123') {
+      window.location.href = 'berandaAdmin.html'; // Dosen
+    }
     else {
       alert('Username atau password salah!');
     }

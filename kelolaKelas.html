@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kelola Kelas - MyPresensi</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="dashboard-body">
+
+    <div class="d-flex">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar d-flex flex-column p-3">
+            <h2 class="h4 text-white fw-bold mb-4">MyPresensi Admin</h2>
+
+            <span class="sidebar-heading">Menu</span>
+            <ul class="nav flex-column mb-auto">
+                <li class="nav-item">
+                    <a href="berandaAdmin.html" class="nav-link">
+                        <i class="bi bi-house-door-fill me-2"></i> Beranda
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="kelolaMahasiswa.html" class="nav-link">
+                        <i class="bi bi-people-fill me-2"></i> Kelola Mahasiswa
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="kelolaDosen.html" class="nav-link">
+                        <i class="bi bi-person-badge me-2"></i> Kelola Dosen
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="kelolaKelas.html" class="nav-link active">
+                        <i class="bi bi-door-open-fill me-2"></i> Kelola Kelas
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="laporanPresensi.html" class="nav-link">
+                        <i class="bi bi-file-earmark-text me-2"></i> Laporan Presensi
+                    </a>
+                </li>
+            </ul>
+
+            <hr class="text-secondary">
+
+            <span class="sidebar-heading">Akun</span>
+            <ul class="nav flex-column">
+                <li class="nav-item">
+                    <a href="#" class="nav-link">
+                        <i class="bi bi-gear me-2"></i> Pengaturan
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="Login.html" class="nav-link">
+                        <i class="bi bi-power me-2"></i> Log Out
+                    </a>
+                </li>
+            </ul>
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content p-4">
+
+            <!-- WELCOME BANNER -->
+            <div class="welcome-banner text-white p-4 rounded-4 mb-4">
+                <h4 class="fw-normal">Manajemen Data</h4>
+                <h1 class="display-6 fw-bold">Kelola Kelas & Mata Kuliah</h1>
+                <p class="text-white-50 mb-0">Kelola data kelas, mata kuliah, dan jadwal perkuliahan</p>
+            </div>
+
+            <!-- STATISTIK KELAS -->
+            <div class="row g-4 mb-4">
+                <div class="col-md-4">
+                    <div class="info-card p-3 rounded-4" style="background-color: #0d6efd;">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <p class="mb-1 text-white-50 small">Total Kelas</p>
+                                <h3 class="fw-bold mb-0">32</h3>
+                            </div>
+                            <i class="bi bi-door-open-fill" style="font-size: 2rem; opacity: 0.5;"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="info-card p-3 rounded-4" style="background-color: #198754;">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <p class="mb-1 text-white-50 small">Mata Kuliah</p>
+                                <h3 class="fw-bold mb-0">156</h3>
+                            </div>
+                            <i class="bi bi-book-fill" style="font-size: 2rem; opacity: 0.5;"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="info-card p-3 rounded-4" style="background-color: #ffc107;">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <p class="mb-1 text-white-50 small">Ruang Kuliah</p>
+                                <h3 class="fw-bold mb-0">45</h3>
+                            </div>
+                            <i class="bi bi-building" style="font-size: 2rem; opacity: 0.3;"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB NAVIGATION -->
+            <ul class="nav nav-tabs mb-4" id="kelasTab" role="tablist">
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link active" id="kelas-tab" data-bs-toggle="tab" data-bs-target="#kelas" type="button" role="tab">
+                        <i class="bi bi-door-open me-2"></i>Daftar Kelas
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="matkul-tab" data-bs-toggle="tab" data-bs-target="#matkul" type="button" role="tab">
+                        <i class="bi bi-book me-2"></i>Mata Kuliah
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="jadwal-tab" data-bs-toggle="tab" data-bs-target="#jadwal" type="button" role="tab">
+                        <i class="bi bi-calendar-week me-2"></i>Jadwal
+                    </button>
+                </li>
+            </ul>
+
+            <!-- TAB CONTENT -->
+            <div class="tab-content" id="kelasTabContent">
+                
+                <!-- TAB KELAS -->
+                <div class="tab-pane fade show active" id="kelas" role="tabpanel">
+                    
+                    <!-- SEARCH & ADD BUTTON -->
+                    <div class="card p-4 rounded-4 mb-4" style="background-color: #ffffff;">
+                        <div class="row align-items-center">
+                            <div class="col-md-8">
+                                <div class="input-group">
+                                    <span class="input-group-text bg-white border-end-0">
+                                        <i class="bi bi-search"></i>
+                                    </span>
+                                    <input type="text" class="form-control border-start-0" id="searchKelas" 
+                                           placeholder="Cari kelas berdasarkan nama kelas atau program studi...">
+                                </div>
+                            </div>
+                            <div class="col-md-4 text-end mt-3 mt-md-0">
+                                <button class="btn btn-primary fw-bold px-4" data-bs-toggle="modal" data-bs-target="#tambahKelasModal">
+                                    <i class="bi bi-plus-circle me-2"></i>Tambah Kelas
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- FILTER -->
+                    <div class="card p-3 rounded-4 mb-4" style="background-color: #ffffff;">
+                        <div class="row g-3">
+                            <div class="col-md-4">
+                                <select class="form-select" id="filterProdiKelas">
+                                    <option value="">Semua Program Studi</option>
+                                    <option value="SI">Sistem Informasi</option>
+                                    <option value="TI">Teknik Informatika</option>
+                                    <option value="MI">Manajemen Informatika</option>
+                                </select>
+                            </div>
+                            <div class="col-md-4">
+                                <select class="form-select" id="filterAngkatanKelas">
+                                    <option value="">Semua Angkatan</option>
+                                    <option value="2024">2024</option>
+                                    <option value="2023">2023</option>
+                                    <option value="2022">2022</option>
+                                </select>
+                            </div>
+                            <div class="col-md-4">
+                                <button class="btn btn-outline-secondary w-100" id="resetFilterKelas">
+                                    <i class="bi bi-arrow-clockwise me-2"></i>Reset Filter
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- TABEL KELAS -->
+                    <div class="card p-4 rounded-4" style="background-color: #ffffff;">
+                        <h5 class="fw-bold mb-3 text-dark">
+                            <i class="bi bi-table me-2"></i>Daftar Kelas
+                        </h5>
+                        <div class="table-responsive">
+                            <table class="table table-hover align-middle">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>No</th>
+                                        <th>Kode Kelas</th>
+                                        <th>Nama Kelas</th>
+                                        <th>Program Studi</th>
+                                        <th>Angkatan</th>
+                                        <th class="text-center">Jumlah Mahasiswa</th>
+                                        <th class="text-center">Aksi</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tabelKelas">
+                                    <tr>
+                                        <td>1</td>
+                                        <td class="fw-bold">SI-2024-D</td>
+                                        <td>Sistem Informasi 2024 D</td>
+                                        <td>Sistem Informasi</td>
+                                        <td>2024</td>
+                                        <td class="text-center">35</td>
+                                        <td class="text-center">
+                                            <button class="btn btn-sm btn-outline-primary me-1" title="Edit">
+                                                <i class="bi bi-pencil-square"></i>
+                                            </button>
+                                            <button class="btn btn-sm btn-outline-info me-1" title="Detail">
+                                                <i class="bi bi-eye"></i>
+                                            </button>
+                                            <button class="btn btn-sm btn-outline-danger" title="Hapus">
+                                                <i class="bi bi-trash"></i>
+                                            </button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>2</td>
+                                        <td class="fw-bold">SI-2024-C</td>
+                                        <td>Sistem Informasi 2024 C</td>
+                                        <td>Sistem Informasi</td>
+                                        <td>2024</td>
+                                        <td class="text-center">38</td>
+                                        <td class="text-center">
+                                            <button class="btn btn-sm btn-outline-primary me-1">
+                                                <i class="bi bi-pencil-square"></i>
+                                            </button>
+                                            <button class="btn btn-sm btn-outline-info me-1">
+                                                <i class="bi bi-eye"></i>
+                                            </button>
+                                            <button class="btn btn-sm btn-outline-danger">
+                                                <i class="bi bi-trash"></i>
+                                            </button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>3</td>
+                                        <td class="fw-bold">TI-2024-A</td>
+                                        <td>Teknik Informatika 2024 A</td>
+                                        <td>Teknik Informatika</td>
+                                        <td>2024</td>
+                                        <td class="text-center">40</td>
+                                        <td class="text-center">
+                                            <button class="btn btn-sm btn-outline-primary me-1">
+                                                <i class="bi bi-pencil-square"></i>
+                                            </button>
+                                            <button class="btn btn-sm btn-outline-info me-1">
+                                                <i class="bi bi-eye"></i>
+                                            </button>
+                                            <button class="btn btn-sm btn-outline-danger">
+                                                <i class="bi bi-trash"></i>
+                                            </button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>4</td>
+                                        <td class="fw-bold">SI-2023-B</td>
+                                        <td>Sistem Informasi 2023 B</td>
+                                        <td>Sistem Informasi</td>
+                                        <td>2023</td>
+                                        <td class="text-center">32</td>
+                                        <td class="text-center">
+                                            <button class="btn btn-sm btn-outline-primary me-1">
+                                                <i class="bi bi-pencil-square"></i>
+                                            </button>
+                                            <button class="btn btn-sm btn-outline-info me-1">
+                                                <i class="bi bi-eye"></i>
+                                            </button>
+                                            <button class="btn btn-sm btn-outline-danger">
+                                                <i class="bi bi-trash"></i>
+                                            </button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>5</td>
+                                        <td class="fw-bold">MI-2022-A</td>
+                                        <td>Manajemen Informatika 2022 A</td>
+                                        <td>Manajemen Informatika</td>
+                                        <td>2022</td>
+                                        <td class="text-center">28</td>
+                                        <td class="text-center">
+                                            <button class="btn btn-sm btn-outline-primary me-1">
+                                                <i class="bi bi-pencil-square"></i>
+                                            </button>
+                                            <button class="btn btn-sm btn-outline-info me-1">
+                                                <i class="bi bi-eye"></i>
+                                            </button>
+                                            <button class="btn btn-sm btn-outline-danger">
+                                                <i class="bi bi-trash"></i>
+                                            </button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB MATA KULIAH -->
+                <div class="tab-pane fade" id="matkul" role="tabpanel">
+                    
+                    <!-- SEARCH & ADD BUTTON -->
+                    <div class="card p-4 rounded-4 mb-4" style="background-color: #ffffff;">
+                        <div class="row align-items-center">
+                            <div class="col-md-8">
+                                <div class="input-group">
+                                    <span class="input-group-text bg-white border-end-0">
+                                        <i class="bi bi-search"></i>
+                                    </span>
+                                    <input type="text" class="form-control border-start-0" id="searchMatkul" 
+                                           placeholder="Cari mata kuliah berdasarkan kode atau nama...">
+                                </div>
+                            </div>
+                            <div class="col-md-4 text-end mt-3 mt-md-0">
+                                <button class="btn btn-primary fw-bold px-4" data-bs-toggle="modal" data-bs-target="#tambahMatkulModal">
+                                    <i class="bi bi-plus-circle me-2"></i>Tambah Mata Kuliah
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- TABEL MATA KULIAH -->
+                    <div class="card p-4 rounded-4" style="background-color: #ffffff;">
+                        <h5 class="fw-bold mb-3 text-dark">
+                            <i class="bi bi-table me-2"></i>Daftar Mata Kuliah
+                        </h5>
+                        <div class="table-responsive">
+                            <table class="table table-hover align-middle">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>No</th>
+                                        <th>Kode MK</th>
+                                        <th>Nama Mata Kuliah</th>
+                                        <th class="text-center">SKS</th>
+                                        <th>Program Studi</th>
+                                        <th>Semester</th>
+                                        <th class="text-center">Aksi</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>1</td>
+                                        <td class="fw-bold">SI-101</td>
+                                        <td>Dasar Enterprise Resource Planning</td>
+                                        <td class="text-center">3</td>
+                                        <td>Sistem Informasi</td>
+                                        <td>5</td>
+                                        <td class="text-center">
+                                            <button class="btn btn-sm btn-outline-primary me-1" title="Edit">
+                                                <i class="bi bi-pencil-square"></i>
+                                            </button>
+                                            <button class="btn btn-sm btn-outline-danger" title="Hapus">
+                                                <i class="bi bi-trash"></i>
+                                            </button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>2</td>
+                                        <td class="fw-bold">SI-102</td>
+                                        <td>Analisis & Perancangan Sistem Informasi</td>
+                                        <td class="text-center">3</td>
+                                        <td>Sistem Informasi</td>
+                                        <td>5</td>
+                                        <td class="text-center">
+                                            <button class="btn btn-sm btn-outline-primary me-1">
+                                                <i class="bi bi-pencil-square"></i>
+                                            </button>
+                                            <button class="btn btn-sm btn-outline-danger">
+                                                <i class="bi bi-trash"></i>
+                                            </button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>3</td>
+                                        <td class="fw-bold">SI-103</td>
+                                        <td>Pemrograman Web</td>
+                                        <td class="text-center">4</td>
+                                        <td>Sistem Informasi</td>
+                                        <td>5</td>
+                                        <td class="text-center">
+                                            <button class="btn btn-sm btn-outline-primary me-1">
+                                                <i class="bi bi-pencil-square"></i>
+                                            </button>
+                                            <button class="btn btn-sm btn-outline-danger">
+                                                <i class="bi bi-trash"></i>
+                                            </button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>4</td>
+                                        <td class="fw-bold">SI-104</td>
+                                        <td>Manajemen Proses Bisnis</td>
+                                        <td class="text-center">3</td>
+                                        <td>Sistem Informasi</td>
+                                        <td>5</td>
+                                        <td class="text-center">
+                                            <button class="btn btn-sm btn-outline-primary me-1">
+                                                <i class="bi bi-pencil-square"></i>
+                                            </button>
+                                            <button class="btn btn-sm btn-outline-danger">
+                                                <i class="bi bi-trash"></i>
+                                            </button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>5</td>
+                                        <td class="fw-bold">TI-201</td>
+                                        <td>Keamanan Jaringan</td>
+                                        <td class="text-center">2</td>
+                                        <td>Teknik Informatika</td>
+                                        <td>5</td>
+                                        <td class="text-center">
+                                            <button class="btn btn-sm btn-outline-primary me-1">
+                                                <i class="bi bi-pencil-square"></i>
+                                            </button>
+                                            <button class="btn btn-sm btn-outline-danger">
+                                                <i class="bi bi-trash"></i>
+                                            </button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB JADWAL -->
+                <div class="tab-pane fade" id="jadwal" role="tabpanel">
+                    
+                    <!-- FILTER JADWAL -->
+                    <div class="card p-4 rounded-4 mb-4" style="background-color: #ffffff;">
+                        <div class="row g-3">
+                            <div class="col-md-4">
+                                <select class="form-select">
+                                    <option value="">Pilih Hari</option>
+                                    <option value="Senin">Senin</option>
+                                    <option value="Selasa">Selasa</option>
+                                    <option value="Rabu">Rabu</option>
+                                    <option value="Kamis">Kamis</option>
+                                    <option value="Jumat">Jumat</option>
+                                </select>
+                            </div>
+                            <div class="col-md-4">
+                                <select class="form-select">
+                                    <option value="">Pilih Kelas</option>
+                                    <option value="SI-2024-D">SI 2024 D</option>
+                                    <option value="SI-2024-C">SI 2024 C</option>
+                                    <option value="TI-2024-A">TI 2024 A</option>
+                                </select>
+                            </div>
+                            <div class="col-md-4">
+                                <button class="btn btn-primary w-100" data-bs-toggle="modal" data-bs-target="#tambahJadwalModal">
+                                    <i class="bi bi-plus-circle me-2"></i>Tambah Jadwal
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- JADWAL MINGGUAN -->
+                    <div class="card p-4 rounded-4" style="background-color: #ffffff;">
+                        <h5 class="fw-bold mb-3 text-dark">
+                            <i class="bi bi-calendar-week me-2"></i>Jadwal Perkuliahan - SI 2024 D
+                        </h5>
+                        
+                        <!-- SENIN -->
+                        <div class="schedule-card p-3 rounded-4 mb-3">
+                            <h6 class="fw-bold mb-3 text-light">
+                                <i class="bi bi-calendar-event me-2"></i>Senin
+                            </h6>
+                            <div class="border-start border-3 border-primary ps-3 mb-2">
+                                <div class="d-flex justify-content-between align-items-start">
+                                    <div>
+                                        <p class="fw-bold mb-1">Dasar Enterprise Resource Planning</p>
+                                        <p class="text-white-50 small mb-0">07.00 - 09.30 • 3 SKS • Ruang A10.01.16</p>
+                                        <p class="text-white-50 small mb-0">Dosen: Ghea Sekar Palupi</p>
+                                    </div>
+                                    <div>
+                                        <button class="btn btn-sm btn-outline-light me-1">
+                                            <i class="bi bi-pencil"></i>
+                                        </button>
+                                        <button class="btn btn-sm btn-outline-danger">
+                                            <i class="bi bi-trash"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="border-start border-3 border-primary ps-3">
+                                <div class="d-flex justify-content-between align-items-start">
+                                    <div>
+                                        <p class="fw-bold mb-1">Pemrograman Web</p>
+                                        <p class="text-white-50 small mb-0">13.00 - 16.20 • 4 SKS • Lab. Komputer 2</p>
+                                        <p class="text-white-50 small mb-0">Dosen: Ahmad Fauzi</p>
+                                    </div>
+                                    <div>
+                                        <button class="btn btn-sm btn-outline-light me-1">
+                                            <i class="bi bi-pencil"></i>
+                                        </button>
+                                        <button class="btn btn-sm btn-outline-danger">
+                                            <i class="bi bi-trash"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- SELASA -->
+                        <div class="schedule-card p-3 rounded-4 mb-3">
+                            <h6 class="fw-bold mb-3 text-light">
+                                <i class="bi bi-calendar-event me-2"></i>Selasa
+                            </h6>
+                            <div class="border-start border-3 border-success ps-3 mb-2">
+                                <div class="d-flex justify-content-between align-items-start">
+                                    <div>
+                                        <p class="fw-bold mb-1">Teknologi Keuangan</p>
+                                        <p class="text-white-50 small mb-0">07.00 - 09.30 • 3 SKS • Ruang A10.02.08</p>
+                                        <p class="text-white-50 small mb-0">Dosen: Budi Santoso</p>
+                                    </div>
+                                    <div>
+                                        <button class="btn btn-sm btn-outline-light me-1">
+                                            <i class="bi bi-pencil"></i>
+                                        </button>
+                                        <button class="btn btn-sm btn-outline-danger">
+                                            <i class="bi bi-trash"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- RABU -->
+                        <div class="schedule-card p-3 rounded-4">
+                            <h6 class="fw-bold mb-3 text-light">
+                                <i class="bi bi-calendar-event me-2"></i>Rabu
+                            </h6>
+                            <div class="border-start border-3 border-danger ps-3">
+                                <div class="d-flex justify-content-between align-items-start">
+                                    <div>
+                                        <p class="fw-bold mb-1">Keamanan Jaringan</p>
+                                        <p class="text-white-50 small mb-0">13.00 - 14.40 • 2 SKS • Lab. Jaringan</p>
+                                        <p class="text-white-50 small mb-0">Dosen: Eko Prasetyo</p>
